@@ -71,3 +71,33 @@ function _gen_testcases(::Val{:type_unstable_products})
         d in type_unstable_products
     ]
 end
+
+function test_product_optic_names()
+    @testset "Product optic names" begin
+        name(o) = AbstractPPL.append_optic(AbstractPPL.@varname(x), o)
+        # Use the product distributions behind filldist and 2-D arraydist directly.
+        cases = (
+            (
+                product_distribution(Fill(Exponential(), 3)),
+                [AbstractPPL.@varname(x[i]) for i in 1:3],
+                true,
+            ),
+            (
+                product_distribution(Gamma.([3 4 5; 6 7 8], 1.0)),
+                [AbstractPPL.@varname(x[i, j]) for j in 1:3 for i in 1:2],
+                true,
+            ),
+            (
+                product_distribution(Fill(Dirichlet([3.0, 6.0, 9.0]), 2)),
+                [AbstractPPL.@varname(x[i, j]) for j in 1:2 for i in 1:3],
+                false,
+            ),
+        )
+        for (d, expected, has_linked_names) in cases
+            @test name.(VectorBijectors.optic_vec(d)) == expected
+            if has_linked_names
+                @test name.(VectorBijectors.linked_optic_vec(d)) == expected
+            end
+        end
+    end
+end

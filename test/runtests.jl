@@ -83,6 +83,8 @@ include("bijectors/utils.jl")
                 end
             end
 
+            GROUP != "Vector" && test_product_optic_names()
+
             # Scalar-to-scalar bijectors not exercised by the test_all sweep.
             GROUP != "VectorProduct" && include("vector/cdf_quantile.jl")
         end
