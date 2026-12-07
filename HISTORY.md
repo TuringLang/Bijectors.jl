@@ -1,3 +1,7 @@
+# 0.16.6
+
+Fix product distribution coefficient names to match Turing chain names.
+
 # 0.16.5
 
 `hash` now agrees with `isequal` for `Shift`, `Scale`, `Inverse`, `Logit`, `TruncatedBijector`, `Permute`, `PlanarLayer`, `RadialLayer`, `InvertibleBatchNorm`, `Stacked`, `CDFBijector`, `QuantileBijector` and the elementwise, product and reshape vector wrappers when their fields hash consistently with `isequal`.
