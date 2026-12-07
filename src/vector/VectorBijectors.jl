@@ -1,6 +1,6 @@
 module VectorBijectors
 
-using AbstractPPL: AbstractPPL, @opticof
+using AbstractPPL: AbstractPPL
 using ..Bijectors: Bijectors as B
 using Distributions: Distributions
 const D = Distributions

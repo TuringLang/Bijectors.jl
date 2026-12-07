@@ -431,7 +431,7 @@ end
 """
 Add extra indices to the end of an optic.
 
-For example, if `i` is `(1, 2)`, this does
+For example, if `indices` is `(1, 2)`, this does
 
 ```julia
 x    ->  x[1, 2]
@@ -439,16 +439,16 @@ x.a  ->  x.a[1, 2]
 x[3] ->  x[3, 1, 2]
 ```
 """
-append_index(::Nothing, i) = nothing
-append_index(::AbstractPPL.Iden, i) = @opticof(_[i])
-function append_index(p::AbstractPPL.Property{sym}, i) where {sym}
-    return AbstractPPL.Property{sym}(append_index(p.child, i))
+append_indices(::Nothing, ::Tuple) = nothing
+append_indices(::AbstractPPL.Iden, indices::Tuple) = AbstractPPL.Index(indices, (;))
+function append_indices(p::AbstractPPL.Property{sym}, indices::Tuple) where {sym}
+    return AbstractPPL.Property{sym}(append_indices(p.child, indices))
 end
-function append_index(p::AbstractPPL.Index, i)
+function append_indices(p::AbstractPPL.Index, indices::Tuple)
     return if p.child isa AbstractPPL.Iden
-        AbstractPPL.Index((p.ix..., i), p.kw, p.child)
+        AbstractPPL.Index((p.ix..., indices...), p.kw, p.child)
     else
-        AbstractPPL.Index(p.ix, p.kw, append_index(p.child, i))
+        AbstractPPL.Index(p.ix, p.kw, append_indices(p.child, indices))
     end
 end
 
@@ -464,7 +464,10 @@ for f in (:optic_vec, :linked_optic_vec)
                 idxs = _cartesian_indices(d.$dist_field)
                 for (idx, dist) in zip(idxs, d.$dist_field)
                     this_dist_optics = $f(dist)
-                    new_optics = map(optic -> append_index(optic, idx), this_dist_optics)
+                    indices = Tuple(idx)
+                    new_optics = map(
+                        optic -> append_indices(optic, indices), this_dist_optics
+                    )
                     optics = vcat(optics, new_optics)
                 end
                 return optics
