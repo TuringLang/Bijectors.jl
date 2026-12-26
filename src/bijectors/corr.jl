@@ -77,7 +77,7 @@ function with_logabsdet_jacobian(ib::Inverse{CorrBijector}, y)
     for j in 2:(K - 1)
         logJ += (K - j) * log(U[j, j])
     end
-    return pd_from_upper(U), logJ
+    return _corr_from_upper(U), logJ
 end
 
 logabsdetjac(::Inverse{CorrBijector}, Y) = _logabsdetjac_inv_corr(Y)
@@ -143,7 +143,7 @@ function with_logabsdet_jacobian(::Inverse{VecCorrBijector}, y)
     for j in 2:(K - 1)
         logJ += (K - j) * log(U[j, j])
     end
-    return pd_from_upper(U), logJ
+    return _corr_from_upper(U), logJ
 end
 
 function logabsdetjac(::Inverse{VecCorrBijector}, y)
@@ -335,6 +335,12 @@ function _link_chol_lkj_from_upper(W::AbstractMatrix)
 end
 
 _link_chol_lkj_from_lower(W::AbstractMatrix) = _link_chol_lkj_from_upper(transpose_eager(W))
+
+# The columns of `U` are unit vectors only up to rounding, so set the diagonal to exactly one.
+function _corr_from_upper(U::AbstractMatrix)
+    X = pd_from_upper(U)
+    return X - Diagonal(X) + I
+end
 
 """
     _inv_link_chol_lkj(y)

@@ -21,12 +21,7 @@ end
 
 # LKJ is split into its own tag because ReverseDiff gives wrong results when differentiating
 # through VecCorrBijector (https://github.com/TuringLang/Bijectors.jl/issues/434), so it
-# only runs in the Mooncake integration suite. Don't check `from_linked_vec(d)(randn(...))`
-# support — numerical precision in the inverse bijector means diagonal entries are not
-# exactly 1 (https://github.com/TuringLang/Bijectors.jl/issues/435).
+# only runs in the Mooncake integration suite.
 function _gen_testcases(::Val{:lkj_matrix_dists})
-    return [
-        VectorTestCase(d; expected_zero_allocs=(), test_in_support=false) for
-        d in lkj_matrix_dists
-    ]
+    return [VectorTestCase(d; expected_zero_allocs=()) for d in lkj_matrix_dists]
 end

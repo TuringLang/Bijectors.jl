@@ -1,3 +1,7 @@
+# 0.16.7
+
+The inverses of `VecCorrBijector` and `CorrBijector` now return matrices whose diagonal is exactly one, so the result is in the support of `LKJ`.
+
 # 0.16.6
 
 Fix product distribution coefficient names to match Turing chain names.
