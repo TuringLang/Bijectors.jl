@@ -22,6 +22,8 @@ using Bijectors: VecCorrBijector, VecCholeskyBijector, CorrBijector
         xvecinv = bvecinv(yvec)
 
         @test xinv ≈ xvecinv
+        @test all(isone, diag(xinv))
+        @test all(isone, diag(xvecinv))
 
         # And finally that the `logabsdetjac` is the same.
         @test logabsdetjac(bvec, x) ≈ logabsdetjac(b, x)

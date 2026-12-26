@@ -320,7 +320,7 @@ some random `y` is in the support of `d`).
 
 If the distribution is not continuous, we can't really check this (in fact the test is quite
 meaningless). So for discrete distributions this test is skipped. There are also other
-occasions where we disable this because of e.g. numerical issues, like for LKJ.
+occasions where we disable this because of e.g. numerical issues.
 """
 function test_roundtrip_inverse(d::D.Distribution, test_in_support, atol, rtol)
     # TODO: Use smarter test generation e.g. with property-based testing or at least
