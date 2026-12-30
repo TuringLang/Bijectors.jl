@@ -103,7 +103,8 @@ function bijector(d::Distributions.ProductDistribution{N,0,A}) where {N,A}
     return if has_constant_bijector(eltype(A))
         elementwise(bijector(d.dists[1]))
     else
-        ProductBijector(map(bijector, d.dists))
+        bs = map(bijector, d.dists)
+        bs isa Tuple ? Stacked(bs) : ProductBijector(bs)
     end
 end
 

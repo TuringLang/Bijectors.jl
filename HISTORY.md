@@ -1,3 +1,7 @@
+# 0.16.7
+
+Fix `bijector` for product distributions constructed from heterogeneous tuples of univariate distributions.
+
 # 0.16.6
 
 Fix product distribution coefficient names to match Turing chain names.
