@@ -15,6 +15,20 @@ has_square_jacobian(b, x) = Bijectors.output_size(b, x) == size(x)
         (Dirichlet(Ones(3)), false),
     ]
 
+    @testset "Heterogeneous univariate tuples" for (ds, x) in (
+        ((LogNormal(), InverseGamma(2, 3)), [0.7, 2.1]),
+        ((Normal(), Beta(2, 2)), [-0.7, 0.4]),
+        ((Beta(2, 2), Normal()), [0.4, -0.7]),
+    )
+        d = product_distribution(ds...)
+        b = bijector(d)
+        bs = map(bijector, ds)
+        results = map(with_logabsdet_jacobian, bs, Tuple(x))
+        y = collect(map(first, results))
+        logjac = sum(last, results)
+        test_bijector(b, x; y, logjac)
+    end
+
     # Stacking a single dimension.
     N = 4
     @testset "Single-dim stack: $(nameof(typeof(d)))" for (d, isidentity) in ds
