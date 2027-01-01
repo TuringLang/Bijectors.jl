@@ -1,3 +1,7 @@
+# 0.16.7
+
+Fix `from_linked_vec` returning values outside the support of univariate distributions with two finite bounds, such as `Beta` and `Uniform`. With ForwardDiff this could make NUTS fail with a `DomainError`, for example when the value is used as the probability of a `Bernoulli`.
+
 # 0.16.6
 
 Fix product distribution coefficient names to match Turing chain names.

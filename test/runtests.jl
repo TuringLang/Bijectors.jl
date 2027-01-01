@@ -87,6 +87,7 @@ include("bijectors/utils.jl")
 
             # Scalar-to-scalar bijectors not exercised by the test_all sweep.
             GROUP != "VectorProduct" && include("vector/cdf_quantile.jl")
+            GROUP != "VectorProduct" && include("vector/truncated.jl")
         end
     end
 end
