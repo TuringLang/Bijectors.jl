@@ -23,7 +23,9 @@ B.is_monotonically_decreasing(t::Truncate) = !isfinite(t.lower) && isfinite(t.up
 function (t::Truncate)(y::Real)
     lbounded, ubounded = isfinite(t.lower), isfinite(t.upper)
     return if lbounded && ubounded
-        ((t.upper - t.lower) * logistic(y)) + t.lower
+        # Once `logistic(y)` saturates, rounding can push the result past a bound, and
+        # ForwardDiff orders a `Dual` equal to a bound by its derivative.
+        B._clamp(((t.upper - t.lower) * logistic(y)) + t.lower, t.lower, t.upper)
     elseif lbounded
         exp(y) + t.lower
     elseif ubounded
@@ -36,7 +38,7 @@ function with_logabsdet_jacobian(t::Truncate, y::Real)
     lbounded, ubounded = isfinite(t.lower), isfinite(t.upper)
     return if lbounded && ubounded
         bma = t.upper - t.lower
-        res = (bma * logistic(y)) + t.lower
+        res = B._clamp((bma * logistic(y)) + t.lower, t.lower, t.upper)
         # Bijectors uses this:
         #    absy = abs(y)
         #    return log(bma) - absy - (2 * log1pexp(-absy))
